@@ -1,16 +1,18 @@
 <script setup lang="ts">
-useHead({
-  title: "realdms",
-  meta: [{ name: "description", content: "My amazing stack pages site." }],
+useSeoMeta({
+  title: 'Tech Stack — realdms',
+  description:
+    'Tumpukan teknologi yang saya gunakan dalam pengembangan web modern serta teknologi yang sedang saya pelajari.',
 });
 </script>
+
 <template>
-  <div class="pages lg:scrolling">
-    <navbar></navbar>
-    <main class="container">
-      <stack></stack>
-      <tech></tech>
-      <footerr></footerr>
-    </main>
+  <div class="page-shell pb-8">
+    <UiPageHeader
+      eyebrow="Tools &amp; Technologies"
+      title="Tech Stack"
+      description="Berbagi tumpukan teknologi yang saya kuasai sehari-hari serta teknologi yang sedang saya eksplorasi."
+    />
+    <Tech />
   </div>
 </template>
