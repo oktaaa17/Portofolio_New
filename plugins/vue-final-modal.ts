@@ -1,12 +1,4 @@
-import { createVfm } from "vue-final-modal";
-
-export default defineNuxtPlugin((nuxtApp) => {
-  const vfm = createVfm() as any;
-
-  nuxtApp.vueApp.use(vfm);
-});
-// import emailejs from "@emailjs/browser";
-// export default defineNuxtPlugin((nuxtApp) => {
-//   const emailjs = emailejs as any;
-//   nuxtApp.vueApp.use(emailjs);
-// });
+// Replaced in Portfolio v2 by lightweight native Teleport accessible modal
+// (components/work/WorkDetailModal.vue and components/modal/index.vue)
+// to remove global plugin initialization & CSS overhead from the entry bundle.
+export default defineNuxtPlugin(() => {});
