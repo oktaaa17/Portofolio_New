@@ -1,116 +1,203 @@
-<script setup>
-const navOpen = ref(true);
-function mode(theme) {
-  useColorMode().preference = theme;
-}
+<script setup lang="ts">
+const route = useRoute();
+const colorMode = useColorMode();
+const { open: openPalette } = useCommandPalette();
+const navOpen = ref(false);
 
-const medsosIcon = reactive([
+const socials = [
   {
-    title: "Kunjungi ;inkedin saya",
-    url: "https://www.linkedin.com/in/dimas-oktavian/",
-    icon: "mdi:linkedin",
+    label: 'Kunjungi profil LinkedIn Dimas Oktavian',
+    url: 'https://www.linkedin.com/in/dimas-oktavian/',
+    icon: 'mdi:linkedin',
   },
   {
-    title: "Kunjungi Instagram saya",
-    url: "https://github.com/Dimas-oktavian17",
-    icon: "mdi:github",
+    label: 'Kunjungi profil GitHub Dimas Oktavian',
+    url: 'https://github.com/Dimas-oktavian17',
+    icon: 'mdi:github',
   },
-  // {
-  //   url: "https://www.instagram.com/dimas_okr/",
-  //   icon: "insta",
-  // },
-]);
-const nav = reactive([
-  { link: "/about", title: "about" },
-  { link: "/work", title: "work" },
-  { link: "/story", title: "story" },
-  { link: "/blog", title: "blog" },
-  { link: "/timeline", title: "timeline" },
-  { link: "/stack", title: "stack" },
-]);
+];
+
+const navLinks = [
+  { to: '/about', label: 'About' },
+  { to: '/work', label: 'Work' },
+  { to: '/timeline', label: 'Timeline' },
+  { to: '/stack', label: 'Stack' },
+  { to: '/story', label: 'Story' },
+  { to: '/blog', label: 'Blog' },
+];
+
+const isActive = (path: string) => {
+  if (path === '/') return route.path === '/';
+  return route.path === path || route.path.startsWith(`${path}/`);
+};
+
+const toggleTheme = () => {
+  const isDark = colorMode.value === 'dark';
+  colorMode.preference = isDark ? 'light' : 'dark';
+};
+
+const closeMenu = () => {
+  navOpen.value = false;
+};
+
+watch(
+  () => route.fullPath,
+  () => {
+    navOpen.value = false;
+  }
+);
+
+const onKeydown = (e: KeyboardEvent) => {
+  if (e.key === 'Escape' && navOpen.value) {
+    navOpen.value = false;
+  }
+};
+
+onMounted(() => {
+  window.addEventListener('keydown', onKeydown);
+});
+
+onBeforeUnmount(() => {
+  window.removeEventListener('keydown', onKeydown);
+});
 </script>
 
 <template>
-  <header class="container" id="beranda">
-    <nav class="px-2 mb-10 lg:pt-8">
-      <div id="sidemenu"
-        class="transition-all backdrop-blur-lg fixed container dark:bg-[#1c162f33] bg-[#ffffff33] w-[95%] z-[999] flex flex-wrap items-center justify-between rounded-xl lg:w-[98%]">
-        <NuxtLink to="./" class="flex ml-4 transition-all duration-500 hover:rotate-12">
-          <h1
-            class="text-lg font-bold text-transparent bg-clip-text bg-gradient-to-tr from-[#ff1b6b] to-[#45caff] dark:from-[#40c9ff] dark:to-[#e81cff]">
-            Realdms
-          </h1>
-        </NuxtLink>
-        <div class="flex md:order-2">
-          <div class="relative mr-3 md:mr-0 md:block">
-            <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none"></div>
-            <!-- medsos -->
-            <div class="flex flex-row items-center gap-3">
-              <!-- sosmed -->
-              <div
-                class="flex flex-row justify-between items-start py-[2px] px-3 border-r border-solid border-r-[#00000026] dark:border-r-[#ffffff26]">
-                <!-- linkendin -->
-                <div v-for="icons in medsosIcon" :key="icons" class="ml-2">
-                  <NuxtLink :aria-label="icons.title" class="group" :to="icons.url" target="_blank">
-                    <Icon :name="icons.icon"
-                      class="transition-all duration-500 group-hover:rotate-12 dark:text-white" />
-                  </NuxtLink>
-                </div>
-              </div>
-              <!-- end -->
-              <!-- darkmode -->
-              <button type="button" aria-label="switchMode" @click="mode($colorMode.preference === 'dark' ? 'light' : 'dark')" class="group lg:pr-4">
-                <!-- moon -->
-                <Icon name="material-symbols:dark-mode" class="hidden transition-all dark:block group-hover:rotate-12 dark:text-white" />
-                <!-- sun -->
-                <Icon name="material-symbols:light-mode" class="transition-all dark:hidden group-hover:rotate-12" />
-              </button>
-            </div>
-            <!-- end -->
-          </div>
-          <button @click="navOpen = !navOpen" data-collapse-toggle="mobile-menu-3" type="button"
-            class="inline-flex items-center justify-center text-gray-400 transition-all duration-1000 rounded-lg md:hidden group hover:text-gray-900"
-            aria-controls="mobile-menu-3" aria-expanded="false">
-            <span class="sr-only">Open main menu</span>
-            <div class="flex flex-col items-end pr-4">
-              <p :class="{
-                ' origin-bottom-left rotate-[0deg] dark:bg-white bg-[#0A0A0D] transition-all w-5 h-[1.33px] rounded':
-                  navOpen,
-              }"
-                class="origin-bottom-left rotate-45 pb-1 mb-[2px] dark:bg-white bg-[#0A0A0D] transition-all w-5 h-[1.33px] rounded">
-              </p>
-              <p :class="{
-                ' dark:bg-white origin-bottom-left scale-105  bg-[#0A0A0D] transition-all w-3 h-[1.33px] rounded':
-                  navOpen,
-              }"
-                class="dark:bg-white origin-bottom-left scale-0 rotate-0 pb-1 mb-[2px] bg-[#0A0A0D] transition-all w-2 h-[1.33px] rounded">
-              </p>
-              <p :class="{
-                'origin-top-left dark:bg-white rotate-[0deg] bg-[#0A0A0D] transition-all h-[1.33px]  rounded':
-                  navOpen,
-              }"
-                class="origin-top-left dark:bg-white pb-1 mb-[2px] -rotate-45 bg-[#0A0A0D] transition-all w-5 h-[1.33px] rounded">
-              </p>
-            </div>
-          </button>
+  <header class="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-4">
+    <nav
+      aria-label="Primary navigation"
+      class="mx-auto flex max-w-5xl items-center justify-between rounded-2xl border border-slate-200/80 bg-white/80 px-4 py-2.5 shadow-sm shadow-slate-900/[0.03] backdrop-blur-xl transition-colors dark:border-white/10 dark:bg-[#0D1018]/75"
+    >
+      <!-- Brand (wordmark only) -->
+      <NuxtLink
+        to="/"
+        class="rounded-lg px-1 py-0.5 text-lg font-bold tracking-tight transition-all duration-300 hover:opacity-80"
+      >
+        <span class="bg-gradient-to-tr from-[#ff1b6b] via-[#8D2DE3] to-[#45caff] bg-clip-text text-transparent dark:from-[#40c9ff] dark:via-[#a855f7] dark:to-[#e81cff]">
+          realdms
+        </span>
+      </NuxtLink>
+
+      <!-- Desktop nav links -->
+      <ul class="hidden items-center gap-1 md:flex">
+        <li v-for="item in navLinks" :key="item.to">
+          <NuxtLink
+            :to="item.to"
+            :aria-current="isActive(item.to) ? 'page' : undefined"
+            class="relative rounded-lg px-3 py-1.5 text-sm font-medium transition-colors duration-200"
+            :class="
+              isActive(item.to)
+                ? 'bg-slate-900/[0.06] text-slate-950 dark:bg-white/10 dark:text-white'
+                : 'text-slate-600 hover:bg-slate-900/[0.04] hover:text-slate-950 dark:text-slate-300 dark:hover:bg-white/[0.06] dark:hover:text-white'
+            "
+          >
+            {{ item.label }}
+          </NuxtLink>
+        </li>
+      </ul>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-1">
+        <!-- Quick Command Palette trigger -->
+        <button
+          type="button"
+          aria-label="Open command palette (Ctrl+K)"
+          class="mr-1 inline-flex h-8 items-center gap-1.5 rounded-lg border border-slate-200/80 bg-white/70 px-2 text-xs font-medium text-slate-500 transition-colors hover:border-slate-300 hover:bg-white hover:text-slate-900 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-400 dark:hover:border-white/20 dark:hover:bg-white/10 dark:hover:text-white"
+          @click="openPalette"
+        >
+          <Icon name="mdi:magnify" class="h-3.5 w-3.5" aria-hidden="true" />
+          <span class="hidden lg:inline">Search</span>
+          <kbd class="hidden rounded border border-slate-200/80 bg-slate-100/80 px-1 font-mono text-[10px] leading-4 text-slate-500 lg:inline dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-400">
+            Ctrl K
+          </kbd>
+        </button>
+
+        <div class="hidden items-center gap-0.5 border-r border-slate-200/80 pr-2 sm:flex dark:border-white/10">
+          <a
+            v-for="social in socials"
+            :key="social.url"
+            :href="social.url"
+            target="_blank"
+            rel="noopener noreferrer"
+            :aria-label="social.label"
+            class="flex h-8 w-8 items-center justify-center rounded-lg text-slate-600 transition-colors hover:bg-slate-900/[0.05] hover:text-slate-950 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white"
+          >
+            <Icon :name="social.icon" class="h-4 w-4" aria-hidden="true" />
+          </a>
         </div>
-        <div :class="{ hidden: navOpen }"
-          class="items-center justify-between w-full transition-all duration-500 md:flex md:w-auto md:order-1"
-          id="mobile-menu-3">
-          <ul
-            class="flex flex-col mt-4 transition-all duration-500 md:flex-row md:space-x-8 md:mt-0 md:text-sm md:font-medium">
-            <li v-for="navMenu in nav" :key="navMenu">
-              <NuxtLink :to="navMenu.link" @click="navOpen = !navOpen"
-                class="transition-all duration-500 block py-2 pl-3 pr-4 text-base font-medium rounded lg:hover:rotate-12 hover:bg-[#1E1C32]/50 dark:hover:bg-[rgba(255,233,244,0.3)]/30 hover:opacity-70  dark:text-white text-[#0A0A0D] md:bg-transparent md:p-0"
-                aria-current="page">
-                {{ navMenu.title }}
-              </NuxtLink>
-            </li>
-          </ul>
-        </div>
+
+        <button
+          type="button"
+          aria-label="Toggle color mode"
+          class="flex h-8 w-8 items-center justify-center rounded-lg text-slate-600 transition-colors hover:bg-slate-900/[0.05] hover:text-slate-950 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white"
+          @click="toggleTheme"
+        >
+          <Icon name="material-symbols:dark-mode" class="hidden h-4 w-4 dark:block" aria-hidden="true" />
+          <Icon name="material-symbols:light-mode" class="block h-4 w-4 dark:hidden" aria-hidden="true" />
+        </button>
+
+        <button
+          type="button"
+          aria-controls="mobile-nav-menu"
+          :aria-expanded="navOpen ? 'true' : 'false'"
+          :aria-label="navOpen ? 'Close navigation menu' : 'Open navigation menu'"
+          class="flex h-8 w-8 items-center justify-center rounded-lg text-slate-700 transition-colors hover:bg-slate-900/[0.05] md:hidden dark:text-slate-200 dark:hover:bg-white/10"
+          @click="navOpen = !navOpen"
+        >
+          <Icon
+            :name="navOpen ? 'mdi:close' : 'mdi:menu'"
+            class="h-5 w-5"
+            aria-hidden="true"
+          />
+        </button>
       </div>
     </nav>
+
+    <!-- Mobile dropdown -->
+    <Transition
+      enter-active-class="transition duration-150 ease-out"
+      enter-from-class="opacity-0 -translate-y-2"
+      enter-to-class="opacity-100 translate-y-0"
+      leave-active-class="transition duration-100 ease-in"
+      leave-from-class="opacity-100 translate-y-0"
+      leave-to-class="opacity-0 -translate-y-2"
+    >
+      <div
+        v-if="navOpen"
+        id="mobile-nav-menu"
+        class="mx-auto mt-2 max-w-5xl rounded-2xl border border-slate-200/80 bg-white/95 p-3 shadow-lg backdrop-blur-xl md:hidden dark:border-white/10 dark:bg-[#0D1018]/95"
+      >
+        <ul class="flex flex-col gap-1">
+          <li v-for="item in navLinks" :key="item.to">
+            <NuxtLink
+              :to="item.to"
+              :aria-current="isActive(item.to) ? 'page' : undefined"
+              class="block rounded-lg px-3 py-2 text-sm font-medium transition-colors"
+              :class="
+                isActive(item.to)
+                  ? 'bg-slate-900/[0.06] text-slate-950 dark:bg-white/10 dark:text-white'
+                  : 'text-slate-600 hover:bg-slate-900/[0.04] hover:text-slate-950 dark:text-slate-300 dark:hover:bg-white/[0.06] dark:hover:text-white'
+              "
+              @click="closeMenu"
+            >
+              {{ item.label }}
+            </NuxtLink>
+          </li>
+        </ul>
+        <div class="mt-3 flex items-center gap-2 border-t border-slate-200/80 pt-3 dark:border-white/10">
+          <a
+            v-for="social in socials"
+            :key="social.url"
+            :href="social.url"
+            target="_blank"
+            rel="noopener noreferrer"
+            :aria-label="social.label"
+            class="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200/80 text-slate-600 transition-colors hover:text-slate-950 dark:border-white/10 dark:text-slate-300 dark:hover:text-white"
+          >
+            <Icon :name="social.icon" class="h-4 w-4" aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+    </Transition>
   </header>
 </template>
-
-<style></style>

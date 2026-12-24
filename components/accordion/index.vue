@@ -1,71 +1,86 @@
-<script setup>
-const acordion = reactive([
+<script setup lang="ts">
+interface FaqItem {
+  question: string;
+  answer: string;
+  link?: string;
+  linkLabel?: string;
+}
+
+const faqs: FaqItem[] = [
   {
-    title: "Sejak kapan Dimas Oktavian menggeluti Front-end Development?",
-    deskripsi: `Dimas Oktavian menggeluti Front-end Development sejak duduk dibangku kelas 10, namun baru serius menekuni pada oktober 2021.`,
+    question: 'Siapa Dimas Oktavian?',
+    answer:
+      'Dimas Oktavian adalah lulusan SMK Kawung 1 Surabaya jurusan Rekayasa Perangkat Lunak (2023) yang kini menempuh pendidikan Sistem Informasi di Universitas Terbuka, dengan fokus kuat di bidang Front-end Development.',
   },
   {
-    title: "Dimana tempat tinggal Dimas Oktavian?",
-    deskripsi: `Dimas Oktavian tinggal di sebuah kota terbesar kedua di Indonesia, tepat'nya Surabaya.
-    Namun Dimas Oktavian siap berpindah jika ada kesempatan dan peluang di daerah lain.
-    `,
+    question: 'Sejak kapan menggeluti Front-end Development?',
+    answer:
+      'Mulai mengenal Front-end Development sejak kelas 10, dan mulai menekuni secara serius sejak Oktober 2021 hingga sekarang.',
   },
   {
-    title: "Bagaimana proses belajar Dimas Oktavian?",
-    deskripsi: `Dimas Oktavian belajar Front-end Developer melalui berbagai tempat, seperti Sekolah dan juga belajar otodidak sendiri melalui youtube, dokumentasi resmi, artikel, serta forum komunitas online.`,
+    question: 'Di mana domisili saat ini?',
+    answer:
+      'Berdomisili di Surabaya, Indonesia — dan terbuka untuk peluang remote maupun relokasi sesuai kebutuhan tim.',
   },
   {
-    title: "Apa saja skill yang dimiliki Dimas Oktavian?",
-    deskripsi: `Dimas Oktavian memiliki berbagai skill khusus'nya dalam Front-end Development, seperti Html-5, Css3 dan lain". Dia juga belajar tools ataupun framework saat ini, untuk lebih tepat'nya bisa klik`,
-    link: "/stack",
-    skil: " disini",
+    question: 'Bagaimana proses belajarnya?',
+    answer:
+      'Mengombinasikan pendidikan formal dengan belajar otodidak melalui dokumentasi resmi, YouTube, artikel teknis, forum komunitas, dan praktik langsung membangun project nyata.',
   },
   {
-    title: "Mengapa harus menghire Dimas Oktavian?",
-    deskripsi: `Dimas Oktavian memiliki skill serta portofolio yang relate dengan Front-end Development, dia juga siap beradaptasi serta belajar agar tetap relevan di Industri.`,
+    question: 'Apa saja skill yang dikuasai?',
+    answer:
+      'Berfokus pada ekosistem Front-end modern seperti HTML5, CSS3, Tailwind CSS, JavaScript, TypeScript, Vue 3, dan Nuxt 3. Lihat daftar lengkapnya di halaman',
+    link: '/stack',
+    linkLabel: 'Tech Stack',
   },
-]);
+  {
+    question: 'Mengapa bekerja sama dengan Dimas Oktavian?',
+    answer:
+      'Memiliki portofolio project nyata, terbiasa belajar mandiri dan beradaptasi cepat dengan teknologi baru, serta peduli pada performa dan pengalaman pengguna.',
+  },
+];
 </script>
+
 <template>
-  <!-- wrapper position -->
-  <div class="flex flex-row items-center justify-center">
-    <!-- wrapper accordion -->
-    <div class="flex flex-col items-center justify-center gap-12 w-[500px]">
-      <div class="p-8 mx-auto transition-all duration-500 cursor-pointer">
-        <!-- accordion faq -->
-        <details open
-          class="open:shadow-lg open:dark:from-[#1E1C32]/50 open:dark:to-[#2B161D]/50 bg-gradient-to-r open:from-[rgba(255,233,244,0.3)]/30 open:to-[rgba(234,243,255,0.5)]/50 p-8 rounded-lg">
-          <summary
-            class="text-base font-semibold transition-all duration-500 select-none lg:text-xl text-[#4A576F]/70 dark:text-[#ECEDEE]/70">
-            Siapa Dimas Oktavian?
-          </summary>
-          <div class="mt-3 text-sm leading-6 transition-all duration-500 text-primary/70 dark:text-[#ECEDEE]/70">
-            <p>
-              Dimas Oktavian merupakan seorang Lulusan baru tahun 2023 dari SMK
-              Kawung 1. Dimas Oktavian memiliki passion yang tinggi dalam
-              Front-end, tepat'nya oktober tahun 2021 dia mulai sangat menekuni
-              bidang Front-end Development dan bercita" menjadi seorang
-              Front-end Developer dimasa depan.
-            </p>
-          </div>
-        </details>
-        <!-- close -->
-        <details v-for="item in acordion" :key="item"
-          class="open:shadow-lg open:my-4 open:dark:from-[#1E1C32]/50 open:dark:to-[#2B161D]/50 bg-gradient-to-r open:from-[rgba(255,233,244,0.3)]/30 open:to-[rgba(234,243,255,0.5)]/50 p-8 rounded-lg">
-          <summary
-            class="text-base font-semibold transition-all duration-500 select-none lg:text-xl text-[#4A576F]/70 dark:text-[#ECEDEE]/70">
-            {{ item.title }}
-          </summary>
-          <div class="mt-3 text-sm leading-6 transition-all duration-500 text-primary/70 dark:text-[#ECEDEE]/70">
-            <p>
-              {{ item.deskripsi }}
-              <NuxtLink class="font-bold" :to="item.link">
-                {{ item.skil }}
-              </NuxtLink>
-            </p>
-          </div>
-        </details>
-      </div>
+  <section aria-labelledby="faq-heading" class="space-y-4">
+    <h2
+      id="faq-heading"
+      class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400"
+    >
+      FAQ
+    </h2>
+
+    <div class="space-y-3">
+      <details
+        v-for="(item, index) in faqs"
+        :key="item.question"
+        :open="index === 0"
+        class="group surface-panel overflow-hidden transition-colors"
+      >
+        <summary
+          class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-left text-sm font-semibold text-slate-900 sm:text-base dark:text-white"
+        >
+          <span>{{ item.question }}</span>
+          <Icon
+            name="mdi:chevron-down"
+            class="h-5 w-5 shrink-0 text-slate-400 transition-transform duration-200 group-open:rotate-180"
+            aria-hidden="true"
+          />
+        </summary>
+        <div class="border-t border-slate-200/70 px-5 py-4 text-sm leading-relaxed text-slate-600 dark:border-white/[0.06] dark:text-slate-300">
+          <p>
+            {{ item.answer }}
+            <NuxtLink
+              v-if="item.link"
+              :to="item.link"
+              class="font-semibold text-indigo-600 hover:underline dark:text-violet-400"
+            >
+              {{ item.linkLabel }}
+            </NuxtLink>
+          </p>
+        </div>
+      </details>
     </div>
-  </div>
+  </section>
 </template>

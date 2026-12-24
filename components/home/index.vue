@@ -1,60 +1,97 @@
-<script setup>
-const header = ref({
-  title: "Dimas Okta",
-  subtitle: `realdms`,
-  deskripsi: `Passion dalam Front-end Development. Saya juga menceritakan kisah di medium . Saya menghabiskan sebagian besar waktu saya membuat project dan belajar teknologi dalam Front-end Development.`,
-  link: `/about`,
-  picture: "mdi:hand-wave",
-});
-const footer = ref({
-  title: "Download my curriculum vitae at",
-  subtitle: "@here",
-  cv: "https://drive.google.com/file/d/1x_GHNi6RcoZy65vQSTHSWHjt5bs-Dp8x/view?usp=sharing",
-  end: `, thank you`,
-});
+<script setup lang="ts">
+const cvUrl =
+  'https://drive.google.com/file/d/1x_GHNi6RcoZy65vQSTHSWHjt5bs-Dp8x/view?usp=sharing';
+
+const quickStats = [
+  { label: 'Focus', value: 'Vue / Nuxt / TS' },
+  { label: 'Base', value: 'Surabaya, ID' },
+  { label: 'Experience', value: '2021 – Present' },
+];
 </script>
+
 <template>
-  <!-- wrapper  -->
-  <div class="flex flex-col items-start gap-4 p-4 transition-all lg:py-16">
-    <!-- pict profile -->
-    <div class="flex cursor-pointer flex-row items-center group gap-[.938rem] pb-[.75rem] w-[15.563rem] h-[6.375rem]">
-      <!-- picture -->
-      <picture class="w-[90px] h-[90px]">
-        <Icon :name="header.picture" size="5.625rem"
-          class="transition-all text-primary dark:text-white opacity-90 group-hover:rotate-6" />
-      </picture>
-      <div>
-        <h1 class="text-2xl font-medium text-black dark:text-white">
-          {{ header.title }}
-        </h1>
-        <!-- wrapper -->
-        <div class="flex flex-row items-center gap-1">
-          <NuxtLink :to="header.link" class="text-base font-semibold text-[#4A576F] opacity-70">
-            {{ header.subtitle }}
-            <svg class="inline-block transition-all group-hover:ml-2" width="17" height="16" viewBox="0 0 17 16"
-              fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path
-                d="M5.66488 4C5.29669 4 4.99821 4.29848 4.99821 4.66667C4.99821 5.03485 5.29669 5.33333 5.66488 5.33333V4ZM12.3315 4.66667H12.9982C12.9982 4.29848 12.6997 4 12.3315 4V4.66667ZM11.6649 11.3333C11.6649 11.7015 11.9634 12 12.3315 12C12.6997 12 12.9982 11.7015 12.9982 11.3333H11.6649ZM4.52681 11.5286C4.26645 11.7889 4.26645 12.2111 4.52681 12.4714C4.78716 12.7318 5.20927 12.7318 5.46961 12.4714L4.52681 11.5286ZM5.66488 5.33333H12.3315V4H5.66488V5.33333ZM11.6649 4.66667V11.3333H12.9982V4.66667H11.6649ZM11.8601 4.19527L4.52681 11.5286L5.46961 12.4714L12.8029 5.13807L11.8601 4.19527Z"
-                fill="#4A576F" fill-opacity="0.7" />
-            </svg>
-          </NuxtLink>
-        </div>
-      </div>
+  <section class="flex flex-col items-start gap-6 pb-8 pt-28 sm:pt-36">
+    <!-- Status pill -->
+    <div
+      class="reveal-up inline-flex items-center gap-2 rounded-full border border-emerald-200/80 bg-emerald-50/80 px-3 py-1 text-xs font-medium text-emerald-700 dark:border-emerald-400/20 dark:bg-emerald-500/10 dark:text-emerald-300"
+      style="--reveal-delay: 0ms"
+    >
+      <span class="relative flex h-2 w-2" aria-hidden="true">
+        <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+        <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+      </span>
+      <span>Open for Front-end opportunities</span>
     </div>
-    <!-- deskripsi -->
-    <p class="font-normal text-[20px] dark:text-[#ECEDEE] leading-8 tracking-[-1.7%] text-[#22242C]">
-      {{ header.deskripsi }}
-    </p>
-    <!-- footer text -->
-    <div class="flex flex-row items-start gap-[9px] lg:w-[344px] h-[24px]">
-      <div class="font-medium text-lg text-[#4A576F] opacity-70 lg:pr-0">
-        {{ footer.title }}
-        <NuxtLink target="_blank" :to="footer.cv" download
-          class="inline-block font-semibold text-lg text-transparent bg-clip-text bg-gradient-to-r from-[#4AB1F1] to-[#FF7C51]">
-          {{ footer.subtitle }}
-        </NuxtLink>
+
+    <!-- Intro headline -->
+    <div class="reveal-up max-w-3xl space-y-4" style="--reveal-delay: 70ms">
+      <div class="flex items-center gap-3">
+        <Icon
+          name="mdi:hand-wave"
+          class="h-10 w-10 text-indigo-500 transition-transform duration-300 hover:rotate-12 sm:h-12 sm:w-12 dark:text-violet-400"
+          aria-hidden="true"
+        />
+        <p class="font-mono text-sm font-medium text-slate-600 dark:text-slate-400">
+          Hi, I'm <span class="text-slate-900 dark:text-white">realdms</span>
+        </p>
       </div>
+
+      <h1 class="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl dark:text-white">
+        Dimas Okta<span class="brand-gradient-text">.</span>
+        <span class="mt-2 block text-2xl font-semibold text-slate-600 sm:text-3xl dark:text-slate-300">
+          Front-end Developer &amp; Web Designer
+        </span>
+      </h1>
+
+      <p class="max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-400">
+        Passion dalam membangun antarmuka web yang cepat, aksesibel, dan rapi.
+        Saya menghabiskan sebagian besar waktu merancang project Vue/Nuxt,
+        menulis studi kasus di Medium, dan terus mengeksplorasi teknologi web modern.
+      </p>
     </div>
-  </div>
+
+    <!-- CTA actions -->
+    <div class="reveal-up flex flex-wrap items-center gap-3 pt-1" style="--reveal-delay: 140ms">
+      <NuxtLink to="/work" class="btn-primary px-5 py-2.5">
+        <span>Explore Work</span>
+        <Icon name="mdi:arrow-right" class="h-4 w-4" aria-hidden="true" />
+      </NuxtLink>
+
+      <a
+        :href="cvUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-secondary px-5 py-2.5"
+      >
+        <Icon name="mdi:open-in-new" class="h-4 w-4" aria-hidden="true" />
+        <span>Download CV</span>
+      </a>
+
+      <NuxtLink
+        to="/about"
+        class="inline-flex items-center gap-1 px-2 py-2 text-sm font-medium text-slate-600 transition-colors hover:text-slate-950 dark:text-slate-400 dark:hover:text-white"
+      >
+        About me
+      </NuxtLink>
+    </div>
+
+    <!-- Compact metadata strip -->
+    <dl
+      class="reveal-up mt-4 grid w-full grid-cols-1 gap-3 border-t border-slate-200/70 pt-6 sm:grid-cols-3 dark:border-white/[0.08]"
+      style="--reveal-delay: 210ms"
+    >
+      <div
+        v-for="stat in quickStats"
+        :key="stat.label"
+        class="flex flex-col gap-0.5"
+      >
+        <dt class="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
+          {{ stat.label }}
+        </dt>
+        <dd class="font-mono text-sm font-semibold text-slate-900 dark:text-slate-100">
+          {{ stat.value }}
+        </dd>
+      </div>
+    </dl>
+  </section>
 </template>
-<script></script>

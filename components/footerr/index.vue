@@ -1,54 +1,42 @@
-<script setup>
-const title = ref("realdms");
-const name = ref("dimas okta");
-const footer = reactive([
-  { link: "./about", title: "about" },
-  { link: "./work", title: "work" },
-  { link: "./story", title: "story" },
-  { link: "./timeline", title: "timeline" },
-  { link: "./stack", title: "stack" },
-]);
-const start = ref(`/v1681746827/portofolio/startLight.svg`);
-const startDark = ref(`/v1681746827/portofolio/startDark.svg`);
-const end = ref(`/v1681746827/portofolio/endLight.svg`);
-const endDark = ref(`/v1681746827/portofolio/endDark.svg`);
+<script setup lang="ts">
+const year = new Date().getFullYear();
+
+const footerLinks = [
+  { to: '/about', label: 'About' },
+  { to: '/work', label: 'Work' },
+  { to: '/timeline', label: 'Timeline' },
+  { to: '/stack', label: 'Stack' },
+  { to: '/story', label: 'Story' },
+  { to: '/blog', label: 'Blog' },
+];
 </script>
+
 <template>
-  <div class="pt-12">
-    <div class="flex flex-col items-center py-[60px] px-[128px] gap-[120px]">
-      <!-- section top -->
-      <div class="flex flex-col items-center justify-center gap-3 mx-[128px]">
-        <div class="flex items-center flex-row gap-[2px] opacity-80">
-          <h1 class="font-medium text-base text-[#4A576F]/70">
-            {{ title }}
-            <span class="text-xs font-medium text-[#4A576F]/70"> ✦ </span>
-            {{ name }}
-          </h1>
-        </div>
-        <ul class="flex flex-row items-center justify-between">
-          <li
-            v-for="list in footer"
-            :key="list"
-            class="text-xs lg:pl-2 font-medium text-[#4A576F]/70"
-          >
+  <footer class="mt-20 border-t border-slate-200/70 dark:border-white/[0.08]">
+    <div class="page-shell flex flex-col items-center justify-between gap-6 py-10 sm:flex-row">
+      <div class="flex flex-col items-center gap-1 sm:items-start">
+        <p class="text-sm font-semibold text-slate-900 dark:text-white">
+          realdms
+          <span class="mx-1 text-xs text-slate-400" aria-hidden="true">✦</span>
+          <span class="font-medium text-slate-600 dark:text-slate-400">Dimas Oktavian</span>
+        </p>
+        <p class="text-xs text-slate-500 dark:text-slate-400">
+          © {{ year }} — Stay hungry, stay foolish.
+        </p>
+      </div>
+
+      <nav aria-label="Footer navigation">
+        <ul class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+          <li v-for="link in footerLinks" :key="link.to">
             <NuxtLink
-              :to="list.link"
-              class="transition-all duration-500 block py-2 pr-4 text-base font-medium rounded hover:opacity-70 hover:rotate-12 dark:text-[#727888]/60 text-[#4A576F]/70 md:bg-transparent md:p-0"
-              aria-current="page"
+              :to="link.to"
+              class="text-sm text-slate-600 transition-colors hover:text-slate-950 dark:text-slate-400 dark:hover:text-white"
             >
-              {{ list.title }}
+              {{ link.label }}
             </NuxtLink>
           </li>
         </ul>
-      </div>
-      <!-- motivation -->
-      <div class="flex flex-row items-center justify-center">
-        <button
-          class="cursor-text text-xs font-medium text-[#22242C]/70 px-4 py-2 dark:text-[#ECEDEE]/70 hover:border outline-none hover:transition-all hover:duration-500 transition-all duration-500 border-[#22242C]/70 dark:border-[#ECEDEE]/70 border-x border-solid rounded"
-        >
-          stay hungry, stay foolish
-        </button>
-      </div>
+      </nav>
     </div>
-  </div>
+  </footer>
 </template>

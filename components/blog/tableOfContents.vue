@@ -1,57 +1,54 @@
-<template>
-    <nav class="toc">
-        <header :class="['flex flex-row justify-between items-center cursor-pointer', isVisible ? 'mb-2' : '']" @click="toggleToc" aria-label="Expand the table of contents.">
-            <span class="blog-aside-title mb-0">Table of Contents</span>
-            <IconsChevronDown :class="['w-6 h-6 transform', isVisible ? '' : 'rotate-180']" width="24" height="24"/>
-        </header>
-        <ul v-if="links" :class="[isVisible ? 'block' : 'hidden']">
-            <!-- render each link with depth class -->
-            <li v-for="link of flattenLinks(links)" :key="link.id" :class="`toc-link_${link.depth} first:mt-0 mt-2 md:mt-1`">
-                <a :href="`#${link.id}`" class="hover:underline hover:text-brand_primary">
-                    {{ link.text }}
-                </a>
-            </li>
-        </ul>
-    </nav>
-</template>
-
-<script setup>
-defineProps({
-    links: {
-        type: Array,
-        required: true
-    }
-});
-
-// flatten TOC links nested arrays to one array
-const flattenLinks = (links) => {
-    let _links = links
-        .map((link) => {
-            let _link = [link];
-            if (link.children) {
-                // recursively flatten children links
-                let flattened = flattenLinks(link.children);
-                _link = [link, ...flattened];
-            }
-            return _link;
-        })
-        .flat(1);
-    return _links;
-};
-
-import {ref} from 'vue';
-const isVisible = ref(true);
-const toggleToc = () => {
-    isVisible.value = !isVisible.value;
+<script setup lang="ts">
+interface TocLink {
+  id: string;
+  text: string;
+  depth: number;
+  children?: TocLink[];
 }
+
+defineProps<{
+  links: TocLink[];
+}>();
+
+const flattenLinks = (items: TocLink[]): TocLink[] =>
+  items.flatMap((link) => [
+    link,
+    ...(link.children ? flattenLinks(link.children) : []),
+  ]);
+
+const isVisible = ref(true);
 </script>
 
-<style scoped>
-.toc-link_3 {
-    @apply pl-4;
-}
-.toc-link_3::before {
-    @apply pr-2;
-    content: "-"
-}
-</style>
+<template>
+  <nav aria-label="Table of contents">
+    <button
+      type="button"
+      class="flex w-full items-center justify-between text-left text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400"
+      :aria-expanded="isVisible ? 'true' : 'false'"
+      @click="isVisible = !isVisible"
+    >
+      <span>On this page</span>
+      <Icon
+        name="mdi:chevron-down"
+        class="h-4 w-4 transition-transform duration-200"
+        :class="isVisible ? '' : '-rotate-90'"
+        aria-hidden="true"
+      />
+    </button>
+
+    <ul v-if="isVisible && links.length" class="mt-3 space-y-2 border-l border-slate-200/80 pl-3 dark:border-white/10">
+      <li
+        v-for="link in flattenLinks(links)"
+        :key="link.id"
+        :class="link.depth >= 3 ? 'pl-3' : ''"
+      >
+        <a
+          :href="`#${link.id}`"
+          class="block text-sm text-slate-600 transition-colors hover:text-indigo-600 dark:text-slate-400 dark:hover:text-violet-300"
+        >
+          {{ link.text }}
+        </a>
+      </li>
+    </ul>
+  </nav>
+</template>
