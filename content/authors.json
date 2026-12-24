@@ -1,26 +1,15 @@
 {
-    "Sample Author": {
-        "@context": "http://www.schema.org",
-        "@type": "Person",
-        "@id": "https://example.com/",
-        "name": "Sample Author",
-        "alternateName": "Sample Author",
-        "nationality": "Nationality",
-        "gender": "Gender",
-        "jobTitle": "Job Title",
-        "worksFor": [
-            {
-                "@type": "Organization",
-                "name": "Sample Organization",
-                "sameAs": [
-                    "https://www.sample-organization.com/"
-                ]
-            }
-        ],
-        "url": "https://example.com/",
-        "image": "https://example.com/meta-img.jpg",
-        "sameAs": [
-            "https://example.com/"
-        ]
-    }
+  "Dimas Okta": {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Dimas Oktavian",
+    "alternateName": "realdms",
+    "nationality": "Indonesian",
+    "jobTitle": "Front-end Developer",
+    "sameAs": [
+      "https://github.com/Dimas-oktavian17",
+      "https://www.linkedin.com/in/dimas-oktavian/",
+      "https://medium.com/@dimas.ooktavian.17"
+    ]
+  }
 }

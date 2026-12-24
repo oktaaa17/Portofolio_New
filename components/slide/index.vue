@@ -1,32 +1,12 @@
 <script setup lang="ts">
-import { VueFinalModal } from 'vue-final-modal';
 import type { ProjectData } from '~/types/stepper';
-// Define the type for a single project data
 
-// Define props to receive the array of projects
-const props = defineProps<{
-  projects: ProjectData[]; // Now accepts an array of projects
+defineProps<{
+  projects: ProjectData[];
 }>();
 
-// State for the currently open modal
 const galleryStores = galleryStore();
-const { showModal, currentModalProject } = galleryStores;
-// action
 const openProjectModal = (project: ProjectData) => galleryStores.openProjectModal(project);
-
-// Default modal options (can be global for all modals)
-const modalOptions = {
-  teleportTo: "body",
-  displayDirective: "if" as const,
-  hideOverlay: true,
-  overlayTransition: "vfm-slide-up",
-  contentTransition: "vfm-slide-up",
-  clickToClose: true,
-  escToClose: true,
-  background: "non-interactive" as const,
-  lockScroll: true,
-  swipeToClose: "none" as const,
-};
 </script>
 
 <template>

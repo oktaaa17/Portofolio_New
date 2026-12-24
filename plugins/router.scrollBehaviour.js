@@ -1,38 +1,32 @@
-const navHeight = 64;   //px
+const NAV_HEIGHT = 80; // px offset for fixed header
 
-// https://github.com/nuxt/framework/issues/1707
 export default defineNuxtPlugin((nuxtApp) => {
   nuxtApp.$router.options.scrollBehavior = async (to, from, savedPosition) => {
     if (savedPosition && !to.hash) {
       return savedPosition;
     }
 
-    const findEl = async (hash, x = 0) => {
-      return (
-        document.querySelector(hash) ||
-        new Promise((resolve) => {
-          if (x > 0) {
-            return resolve(document.querySelector("#app"));
-          }
-          // Need to set the timeout to something larger or equal than 300
-          setTimeout(() => {
-            resolve(findEl(hash, 1));
-          }, 300);
-        })
-      );
+    const findEl = async (hash, attempt = 0) => {
+      const target = document.querySelector(hash);
+      if (target) return target;
+      if (attempt > 0) return null;
+      await new Promise((resolve) => setTimeout(resolve, 250));
+      return findEl(hash, 1);
     };
 
     if (to.hash && to.hash !== '#') {
       const el = await findEl(to.hash);
       if (el) {
-        const offset = el.getBoundingClientRect().top + window.scrollY - navHeight;
-        if ("scrollBehavior" in document.documentElement.style) {
-          return window.scrollTo({ top: offset, behavior: "smooth" });
-        } else {
-          return window.scrollTo(0, offset);
-        }
+        const offset = el.getBoundingClientRect().top + window.scrollY - NAV_HEIGHT;
+        return window.scrollTo({ top: Math.max(0, offset), behavior: 'smooth' });
       }
     }
-    return { left: 0, top: 0, behaviour: "smooth" };
+
+    // Preserve scroll position when only query params change on the same path
+    if (to.path === from.path) {
+      return false;
+    }
+
+    return { left: 0, top: 0, behavior: 'smooth' };
   };
 });

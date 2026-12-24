@@ -24,7 +24,7 @@ Ketika kita melanjutkan data dari induk ke anak dalam komponen Vue, seringkali k
 - [Mengubah Props dengan Provide dan Inject](#refactor)
 - [Kesimpulan](#kesimpulan)
 
-# <a id="Introduction">Introduction</a>
+## <a id="Introduction">Introduction</a>
 Sebelum membahas alternatifnya, perlu dipahami cara props digunakan untuk meneruskan data dari komponen root ke komponen anak.
 
 ###### Props data string
@@ -101,7 +101,7 @@ defineProps({
 </template> 
 ```
 
-# <a id="Provide-inject">Provide & Inject</a>
+## <a id="Provide-inject">Provide & Inject</a>
 Solusi untuk mengatasi kompleksitas ini adalah menggunakan `provide` dan `inject`. Dengan menggunakan `provide`, komponen induk dapat berfungsi sebagai penyedia dependensi untuk semua komponen turunannya. Komponen mana pun dalam rantai turunan dapat memasukkan dependensi yang disediakan oleh komponen induknya.
 
 ![](/provide.avif)
@@ -116,7 +116,7 @@ const value = inject(/* key name */'message',
 /* default value ketika data provide tidak ada*/ 'default value')
 ```
 
-# <a id="refactor">Mengubah Props dengan Provide dan Inject</a>
+## <a id="refactor">Mengubah Props dengan Provide dan Inject</a>
 Jika proses penggunaan props secara terus menerus menjadi tidak praktis, kita dapat beralih menggunakan `provide` dan `inject` untuk meneruskan data dari root ke child component. Ini memungkinkan kita untuk melewati data tanpa perlu melibatkan siklus berantai seperti pada penggunaan props.
 
 Berikut cara pass data root ke child dengan provide inject 
@@ -191,7 +191,7 @@ const items = inject('items', ref([]))
 </template>
 ```
 
-# <a id="kesimpulan">kesimpulan</a>
+## <a id="kesimpulan">kesimpulan</a>
 Dalam konteks Vue 3, menggunakan `provide` dan `inject` merupakan pilihan yang tepat ketika kita memiliki banyak komponen dalam struktur yang kompleks. Hal ini memungkinkan kita untuk meneruskan data tanpa harus melibatkan proses props yang panjang dan rumit.
 
 
