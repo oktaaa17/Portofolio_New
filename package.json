@@ -2,7 +2,7 @@
   "name": "nuxt-app",
   "private": true,
   "engines": {
-    "node": "^20.19.0 || \u003e=22.12.0",
+    "node": "^20.19.0 || >=22.12.0",
     "yarn": "^1.22.0"
   },
   "scripts": {
@@ -10,15 +10,17 @@
     "dev": "nuxt dev --watch",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
-    "postinstall": "patch-package \u0026\u0026 nuxt prepare"
+    "postinstall": "patch-package && nuxt prepare"
   },
   "devDependencies": {
     "@iconify-json/codicon": "^1.2.70",
     "@iconify-json/logos": "^1.2.13",
     "@iconify-json/material-symbols": "^1.2.89",
     "@iconify-json/mdi": "^1.2.3",
+    "@iconify-json/simple-icons": "^1.2.93",
     "@iconify-json/skill-icons": "^1.2.4",
     "@iconify-json/teenyicons": "^1.2.2",
+    "@nuxt/fonts": "^1.2.2",
     "@nuxt/icon": "^1.15.0",
     "@nuxtjs/color-mode": "^3.5.2",
     "@nuxtjs/seo": "3.0.3",
@@ -30,21 +32,17 @@
     "autoprefixer": "^10.5.4",
     "nuxi": "^3.37.0",
     "nuxt": "^3.21.11",
+    "patch-package": "^8.0.1",
     "postcss": "^8.5.26",
     "tailwind-scrollbar": "^3.1.0",
     "tailwindcss": "^3.4.19",
-    "vue3-carousel-nuxt": "1.1.6",
-    "@iconify-json/simple-icons": "^1.2.93",
-    "typescript": "^5.7.2",
-    "patch-package": "^8.0.1"
+    "typescript": "^5.7.2"
   },
   "dependencies": {
     "@nuxt/content": "^2.9.0",
+    "@nuxt/image": "^1.11.0",
     "@nuxtjs/cloudinary": "^4.0.0",
-    "prismjs": "^1.29.0",
-    "slugify": "^1.6.9",
-    "vue-final-modal": "^4.3.1",
-    "@nuxt/image": "^1.11.0"
+    "slugify": "^1.6.9"
   },
   "packageManager": "yarn@1.22.22+sha512.a6b2f7906b721bba3d67d4aff083df04dad64c399707841b7acf00f6b133b7ac24255f2652fa22ae3534329dc6180534e98d17432037ff6fd140556e2bb3137e"
 }

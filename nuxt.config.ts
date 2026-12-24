@@ -2,14 +2,29 @@
 
 export default defineNuxtConfig({
   site: {
-    // url: 'http://localhost:3000',
-    name: 'Meet realdms: Your Go-To Source for Awesome Front-end Development and Web Design',
-    description: 'Your Go-To Source for Awesome Front-end Development and Web Design',
-    defaultLocale: 'en', // not needed if you have @nuxtjs/i18n installed
+    url: process.env.NUXT_PUBLIC_SITE_URL || undefined,
+    name: 'realdms — Front-end Developer & Web Designer',
+    description: 'Portfolio Dimas Oktavian (realdms): Front-end Development, Vue/Nuxt engineering, UI/UX design, and case studies.',
+    defaultLocale: 'id',
   },
   icon: {
     mode: 'css',
-    cssLayer: 'base'
+    cssLayer: 'base',
+    serverBundle: {
+      collections: [
+        'codicon',
+        'logos',
+        'material-symbols',
+        'mdi',
+        'simple-icons',
+        'skill-icons',
+        'teenyicons',
+      ],
+    },
+    clientBundle: {
+      scan: true,
+      sizeLimitKb: 256,
+    },
   },
   devtools: { enabled: true },
   postcss: {
@@ -19,74 +34,94 @@ export default defineNuxtConfig({
     },
   },
   app: {
+    head: {
+      htmlAttrs: { lang: 'id' },
+      meta: [
+        { name: 'theme-color', content: '#fafafa', media: '(prefers-color-scheme: light)' },
+        { name: 'theme-color', content: '#090b11', media: '(prefers-color-scheme: dark)' },
+      ],
+    },
     pageTransition: {
-      name: "rotate",
-      mode: "out-in",
+      name: 'page',
+      mode: 'out-in',
     },
   },
   runtimeConfig: {
-    // public: {
-    //   api_form: process.env.API_FORM_NUXT_PUBLIC,
-    //   api_post: process.env.API_URL_NUXT_PUBLIC
-    //   // will be also exposed to the client-side
-    // }
+    public: {
+      cloudinaryCloudName: process.env.CLOUDINARY_CLOUD_NAME || 'duvpel2np',
+    },
   },
   modules: [
-    // '@nuxtjs/tailwindcss',
     '@nuxt/image',
-    "@nuxtjs/color-mode",
+    '@nuxtjs/color-mode',
     '@nuxt/icon',
     '@vueuse/nuxt',
-    'vue3-carousel-nuxt',
     '@nuxt/content',
-    '@vueuse/nuxt',
     '@nuxtjs/seo',
-    '@nuxtjs/cloudinary'
-    // 'pinceau/nuxt',
+    '@nuxtjs/cloudinary',
   ],
-  // swiper: {
-  // Swiper options
-  //----------------------
-  // prefix: 'Swiper',
-  // styleLang: 'css',
-  // modules: ["navigation", "SwiperAutoplay", "pagination"], // all modules are imported by default
-  // },
   colorMode: {
-    classSuffix: "",
+    classSuffix: '',
+    preference: 'system',
+    fallback: 'dark',
   },
-  css: ["vue-final-modal/style.css", '~/assets/css/prism-atom-dark.css', '~/assets/css/tailwind.css'],
+  css: ['~/assets/css/tailwind.css'],
   image: {
     cloudinary: {
-      baseURL: "https://res.cloudinary.com/duvpel2np/image/upload/",
+      baseURL: 'https://res.cloudinary.com/duvpel2np/image/upload/',
+    },
+    presets: {
+      projectCard: {
+        modifiers: {
+          format: 'webp',
+          quality: 80,
+          fit: 'fill',
+        },
+      },
+      projectHero: {
+        modifiers: {
+          format: 'webp',
+          quality: 82,
+        },
+      },
     },
   },
   ssr: true,
   experimental: {
-    payloadExtraction: false
+    payloadExtraction: false,
+    appManifest: false,
   },
   router: {
     options: {
-      strict: false
-    }
+      strict: false,
+    },
+  },
+  nitro: {
+    compressPublicAssets: true,
+    routeRules: {
+      '/_nuxt/**': {
+        headers: {
+          'cache-control': 'public, max-age=31536000, immutable',
+        },
+      },
+    },
   },
   sourcemap: false,
   content: {
-    // https://content.nuxtjs.org/api/configuration
     highlight: {
       theme: 'github-dark',
-      preload: ['diff', 'json', 'js', 'ts', 'css', 'shell', 'html', 'md', 'yaml']
+      preload: ['diff', 'json', 'js', 'ts', 'css', 'shell', 'html', 'md', 'yaml'],
     },
     markdown: {
-      // https://github.com/rehypejs/rehype-external-links
       rehypePlugins: [
         [
           'rehype-external-links',
           {
             target: '_blank',
-            rel: 'noopener noreferer'
-          }
-        ]
-      ]
-    }
-  }
+            rel: 'noopener noreferrer',
+          },
+        ],
+      ],
+    },
+  },
 });
